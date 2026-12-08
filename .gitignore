@@ -44,3 +44,7 @@ package/
 .DS_Store
 /htmlusados
 
+/temp
+/.gemini
+/start
+/stop

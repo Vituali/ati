@@ -7,7 +7,8 @@ export const Popup = () => {
   const [session, setSession] = useState<UserSession | null>(null)
   const [loading, setLoading] = useState(true)
   const [loggingOut, setLoggingOut] = useState(false)
-  const [themeVersion, setThemeVersion] = useState<'modern' | 'legacy'>('modern')
+  const [themeVersion, setThemeVersion] = useState<'v3' | 'modern' | 'legacy'>('modern')
+  const [themeColor, setThemeColor] = useState<string>('cyan')
   const [fontSize, setFontSize] = useState<number>(1)
   const [sgpLogin, setSgpLogin] = useState('')
   const [sgpPass, setSgpPass] = useState('')
@@ -29,7 +30,7 @@ export const Popup = () => {
   const [hideSgpPromisePrompt, setHideSgpPromisePrompt] = useState(false)
 
   useEffect(() => {
-    chrome.storage.local.get(['ati_user_session', 'ati_theme_version', 'ati_font_size', 'sgp_credentials', 'sgp_credentials_alt', 'ati_update_required', 'ati_latest_version', 'hideWaitingNotifications', 'hideSgpOsPrompt', 'hideSgpPromisePrompt'], (result) => {
+    chrome.storage.local.get(['ati_user_session', 'ati_theme_version', 'ati_theme_color', 'ati_font_size', 'sgp_credentials', 'sgp_credentials_alt', 'ati_update_required', 'ati_latest_version', 'hideWaitingNotifications', 'hideSgpOsPrompt', 'hideSgpPromisePrompt'], (result) => {
       setSession(result.ati_user_session ?? null)
       setUpdateRequired(!!result.ati_update_required)
       setLatestVersion(result.ati_latest_version || '')
@@ -38,6 +39,9 @@ export const Popup = () => {
       setHideSgpPromisePrompt(!!result.hideSgpPromisePrompt)
       if (result.ati_theme_version) {
         setThemeVersion(result.ati_theme_version)
+      }
+      if (result.ati_theme_color) {
+        setThemeColor(result.ati_theme_color)
       }
       if (result.ati_font_size) {
         setFontSize(result.ati_font_size)
@@ -78,9 +82,15 @@ export const Popup = () => {
   }
 
   const handleThemeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newTheme = e.target.value as 'modern' | 'legacy'
+    const newTheme = e.target.value as 'v3' | 'modern' | 'legacy'
     setThemeVersion(newTheme)
     chrome.storage.local.set({ ati_theme_version: newTheme })
+  }
+
+  const handleThemeColorChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newColor = e.target.value
+    setThemeColor(newColor)
+    chrome.storage.local.set({ ati_theme_color: newColor })
   }
 
   const handleFontSizeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -282,11 +292,36 @@ export const Popup = () => {
             <div className="popup-theme-selector">
               <label htmlFor="theme-select">Estilo do Tema Escuro:</label>
               <select id="theme-select" value={themeVersion} onChange={handleThemeChange}>
-                <option value="modern">Moderno (Azul, Neon e Bordas)</option>
+                <option value="v3">🌟 v3 Modern (Cyber-Glass, Neon, Fontes Variáveis)</option>
+                <option value="modern">v2 Moderno (Azul, Neon e Bordas)</option>
                 <option value="legacy">Clássico (Cinza e Simples)</option>
               </select>
               <small>*Só surte efeito se o próprio Chatmix estiver usando a "aparência escura" padrão.</small>
             </div>
+
+            {themeVersion === 'v3' && (
+              <div className="popup-theme-selector" style={{ marginTop: '0.5rem' }}>
+                <label htmlFor="theme-color-select">Cor Base do Tema:</label>
+                <select id="theme-color-select" value={themeColor} onChange={handleThemeColorChange}>
+                  <option value="cyan">🔵 Cyan (Padrão)</option>
+                  <option value="blue">🔷 Blue</option>
+                  <option value="indigo">🟣 Indigo</option>
+                  <option value="purple">🟪 Purple</option>
+                  <option value="pink">🩷 Pink</option>
+                  <option value="rose">🌹 Rose</option>
+                  <option value="red">🔴 Red</option>
+                  <option value="orange">🟠 Orange</option>
+                  <option value="amber">🟡 Amber</option>
+                  <option value="yellow">💛 Yellow</option>
+                  <option value="lime">🟢 Lime</option>
+                  <option value="green">🟩 Green</option>
+                  <option value="emerald">💚 Emerald</option>
+                  <option value="teal">🦜 Teal</option>
+                  <option value="sky">☁️ Sky</option>
+                </select>
+                <small>Define a cor principal dos botões, links, badges e acentos.</small>
+              </div>
+            )}
 
             <div className="popup-theme-selector" style={{ marginTop: '0.5rem' }}>
               <label htmlFor="font-size-slider" style={{ display: 'flex', justifyContent: 'space-between' }}>

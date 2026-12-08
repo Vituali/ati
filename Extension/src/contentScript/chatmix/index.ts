@@ -325,26 +325,68 @@ function checkSessionChange(): void {
 }
 
 // =================================================================
-// CONTROLE DE TEMA (MODERNO VS CLÁSSICO)
+// CONTROLE DE TEMA (v3 MODERN / v2 / LEGACY) + CORES
 // =================================================================
 
-function initTheme(): void {
-  chrome.storage.local.get(['ati_theme_version'], (result) => {
-    if (result.ati_theme_version === 'legacy') {
-      document.documentElement.classList.add('ati-theme-legacy')
-    } else {
-      document.documentElement.classList.remove('ati-theme-legacy')
+const THEME_COLORS = [
+  'cyan', 'blue', 'indigo', 'purple', 'pink', 'rose', 'red',
+  'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'sky'
+] as const
+
+function applyTheme(theme: string | undefined, color: string | undefined): void {
+  const t = theme || 'v2'
+  const c = color || 'cyan'
+
+  // Remove all theme classes
+  document.documentElement.classList.remove('ati-theme-legacy', 'ati-theme-v3')
+  THEME_COLORS.forEach((name) => document.documentElement.classList.remove(`ati-theme-color-${name}`))
+
+  if (t === 'legacy') {
+    document.documentElement.classList.add('ati-theme-legacy')
+  } else if (t === 'v3') {
+    document.documentElement.classList.add('ati-theme-v3')
+    document.documentElement.classList.add(`ati-theme-color-${c}`)
+  }
+  // v2 é o padrão (sem classe extra)
+}
+
+function markArrivalOrderNotice(sidebar: Element | null): void {
+  if (!sidebar) return
+  const candidates = sidebar.querySelectorAll('div, p, span, small')
+  candidates.forEach((el) => {
+    if (el.classList.contains('ati-v3-arrival-notice')) return
+    const text = el.textContent
+    if (!text || !text.toLowerCase().includes('ordem de chegada')) return
+    // Ignora containers grandes que agrupam lista/navegação
+    if (el.querySelector('.attendance_item, nav, input, .attendance-tabs')) return
+
+    let target: HTMLElement = el as HTMLElement
+    // Sobe até o container imediato do alerta sem atingir header/section/sidebar
+    while (
+      target.parentElement &&
+      target.parentElement !== sidebar &&
+      !['HEADER', 'SECTION', 'MAIN', 'NAV'].includes(target.parentElement.tagName) &&
+      !target.parentElement.querySelector('.attendance_item, nav, input, .attendance-tabs')
+    ) {
+      target = target.parentElement
     }
+    target.classList.add('ati-v3-arrival-notice')
+  })
+}
+
+function initTheme(): void {
+  chrome.storage.local.get(['ati_theme_version', 'ati_theme_color'], (result) => {
+    applyTheme(result.ati_theme_version, result.ati_theme_color)
   })
 
   chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local' && changes.ati_theme_version) {
-      if (changes.ati_theme_version.newValue === 'legacy') {
-        document.documentElement.classList.add('ati-theme-legacy')
-      } else {
-        document.documentElement.classList.remove('ati-theme-legacy')
-      }
-    }
+    if (namespace !== 'local') return
+    if (!changes.ati_theme_version && !changes.ati_theme_color) return
+
+    // Re-lê ambos os valores atuais para não zerar o tema quando só a cor muda
+    chrome.storage.local.get(['ati_theme_version', 'ati_theme_color'], (result) => {
+      applyTheme(result.ati_theme_version, result.ati_theme_color)
+    })
   })
 }
 
@@ -636,6 +678,7 @@ const observer = new MutationObserver((mutations) => {
     }
 
     const sidebar = document.querySelector(SELECTORS.sidebar)
+    markArrivalOrderNotice(sidebar)
     const hasButtons = document.getElementById('actionsContainerV2')
     const hasBanner = document.getElementById('ati-login-banner')
     const hasQuickReply = document.getElementById('ati-quick-reply-container')
@@ -665,6 +708,7 @@ const observer = new MutationObserver((mutations) => {
 const targetContainer = document.getElementById('app') || document.body
 observer.observe(targetContainer, { childList: true, subtree: true })
 init()
+markArrivalOrderNotice(document.querySelector(SELECTORS.sidebar))
 
 // Executa a verificação de tempos dos chats periodicamente a cada 1 minuto (60 segundos)
 setInterval(updateChatTimeWarnings, 60000)

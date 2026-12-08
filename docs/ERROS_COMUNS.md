@@ -83,3 +83,23 @@ const handleApagar = async () => {
   }
 };
 ```
+
+## 4. Rotas diferentes entre SGP Antigo (.35) e SGP Novo (.53)
+
+### O Problema
+Os dois SGP não compartilham as mesmas rotas. O autocomplete de cliente existia apenas em
+`/public/autocomplete/ClienteAutocomplete` (SGP Antigo). No SGP Novo o mesmo recurso fica em
+`/admin/autocomplete/ClienteAutocomplete` — a rota antiga responde **404** (página HTML de erro).
+
+Como o `executeSearch` tratava qualquer HTML como "sessão expirada", a busca no SGP Novo
+retornava `null` silenciosamente: o modal "Selecionar Cadastro (SGP)" listava apenas cadastros
+do SGP Antigo e o cliente parecia não existir no novo.
+
+### Como Corrigir / Evitar
+- Sempre que montar URL de endpoint do SGP, considere a qual servidor ela pertence.
+- `Extension/src/background/sgp/search.ts` usa `getAutocompleteBases()`, que tenta o caminho
+  correto do host primeiro e o do outro servidor como fallback.
+- Trate **404** como rota inexistente (retorno imediato), não como sessão expirada — evita
+  login silencioso desnecessário e abertura de abas de login.
+
+Antes de assumir que uma rota funciona nos dois servidores, teste nos dois (GET autenticado).

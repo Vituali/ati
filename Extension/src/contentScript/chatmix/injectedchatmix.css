@@ -1,7 +1,7 @@
 @import '../../styles/tokens.css';
 
 /* =================================================================== */
-/* == TEMA DARK ATI FINAL - COM BORDAS COLORIDAS INTELIGENTES      == */
+/* == TEMA DARK ATI v2 - CHATMIX MODERN (Versão 2)                 == */
 /* =================================================================== */
 
 /* ---- Variáveis CSS ---- */
@@ -18,35 +18,45 @@ html.dark:not(.ati-theme-legacy) {
   --textSecondary: var(--text-grey);
   --accentBlue: #00e5ff; /* Cyan neon color */
   --accentBlueDark: #00b0ff;
+  --bgInput: rgba(40, 40, 50, 0.6);
+  --bgInputFocus: rgba(40, 40, 50, 0.8);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 /* ---- Fundos principais ---- */
 
-html.dark:not(.ati-theme-legacy) header.dark\:bg-neutral-700 {
+html.dark:not(.ati-theme-legacy) header.dark\:bg-neutral-700,
+html.dark:not(.ati-theme-legacy) header[class*='bg-neutral-700'] {
   background: linear-gradient(135deg, rgb(35, 35, 40) 0%, var(--bgCard) 100%) !important;
   border-right: 1px solid var(--borderColor) !important;
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_sidebar {
+html.dark:not(.ati-theme-legacy) .chat_sidebar,
+html.dark:not(.ati-theme-legacy) [data-sidebar] {
   background: linear-gradient(180deg, rgb(22, 22, 28) 0%, rgb(18, 18, 25) 100%) !important;
   border-right: 1px solid var(--borderColor) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_sidebar header {
+html.dark:not(.ati-theme-legacy) .chat_sidebar header,
+html.dark:not(.ati-theme-legacy) [data-sidebar] header {
   background: rgb(22, 22, 28) !important;
   border-bottom: 1px solid var(--borderColor) !important;
 }
 
 html.dark:not(.ati-theme-legacy) .chat_sidebar .dark\:bg-neutral-700,
-html.dark:not(.ati-theme-legacy) .chat_sidebar [class*='neutral-700'] {
+html.dark:not(.ati-theme-legacy) .chat_sidebar [class*='neutral-700'],
+html.dark:not(.ati-theme-legacy) [data-sidebar] .dark\:bg-neutral-700,
+html.dark:not(.ati-theme-legacy) [data-sidebar] [class*='neutral-700'] {
   background: rgb(35, 35, 45) !important;
 }
 
 html.dark:not(.ati-theme-legacy) .chat_sidebar header .dark\:bg-neutral-700,
 html.dark:not(.ati-theme-legacy) .chat_sidebar header .dark\:bg-neutral-600,
-.bg-amber-100,
-.bg-slate-100 {
+html.dark:not(.ati-theme-legacy) .bg-amber-100,
+html.dark:not(.ati-theme-legacy) .bg-slate-100 {
   background-color: transparent !important;
 }
 
@@ -55,17 +65,21 @@ html.dark:not(.ati-theme-legacy) .dark\:bg-neutral-500 {
 }
 
 html.dark:not(.ati-theme-legacy) .chat_sidebar input.dark\:border-gray-600,
-html.dark:not(.ati-theme-legacy) input[placeholder*='Buscar'] {
+html.dark:not(.ati-theme-legacy) input[placeholder*='Buscar'],
+html.dark:not(.ati-theme-legacy) input[placeholder*='Search'],
+html.dark:not(.ati-theme-legacy) [data-sidebar] input[placeholder*='Buscar'] {
   border-color: var(--borderColor) !important;
-  background-color: rgba(40, 40, 50, 0.6) !important;
+  background-color: var(--bgInput) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   color: var(--textPrimary) !important;
 }
 
 html.dark:not(.ati-theme-legacy) .chat_sidebar input.dark\:border-gray-600:focus,
-html.dark:not(.ati-theme-legacy) input[placeholder*='Buscar']:focus {
+html.dark:not(.ati-theme-legacy) input[placeholder*='Buscar']:focus,
+html.dark:not(.ati-theme-legacy) input[placeholder*='Search']:focus,
+html.dark:not(.ati-theme-legacy) [data-sidebar] input[placeholder*='Buscar']:focus {
   border-color: var(--accentBlue) !important;
-  background-color: rgba(40, 40, 50, 0.8) !important;
+  background-color: var(--bgInputFocus) !important;
   box-shadow: 0 0 12px rgba(59, 130, 246, 0.2) !important;
   outline: none !important;
 }
@@ -84,14 +98,16 @@ html.dark:not(.ati-theme-legacy) .bg-chat-primary {
   background: linear-gradient(135deg, var(--chatPrimary) 0%, rgba(0, 85, 200, 0.3) 100%) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .message_received:is(.dark *) {
+html.dark:not(.ati-theme-legacy) .message_received:is(.dark *),
+html.dark:not(.ati-theme-legacy) [data-message-received] {
   background: linear-gradient(135deg, rgba(50, 50, 60, 0.6) 0%, rgba(40, 40, 50, 0.4) 100%) !important;
   border-left: 3px solid var(--accentBlue) !important;
   border-radius: var(--radius-sm) !important;
   transition: all 0.2s ease !important;
 }
 
-html.dark:not(.ati-theme-legacy) .message_received:is(.dark *):hover {
+html.dark:not(.ati-theme-legacy) .message_received:is(.dark *):hover,
+html.dark:not(.ati-theme-legacy) [data-message-received]:hover {
   background: linear-gradient(135deg, rgba(60, 60, 70, 0.7) 0%, rgba(50, 50, 60, 0.5) 100%) !important;
   transform: translateX(2px) !important;
 }
@@ -102,11 +118,14 @@ html.dark:not(.ati-theme-legacy) .bg-neutral-400 {
 
 /* ========== BORDAS COLORIDAS POR STATUS ========== */
 
-html.dark:not(.ati-theme-legacy) .chat_sidebar section {
+html.dark:not(.ati-theme-legacy) .chat_sidebar section,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section {
   background: transparent !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item {
+html.dark:not(.ati-theme-legacy) .attendance_item,
+html.dark:not(.ati-theme-legacy) [data-attendance-item],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item] {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
   border-radius: var(--radius-sm) !important;
   margin: 6px 8px !important;
@@ -116,13 +135,21 @@ html.dark:not(.ati-theme-legacy) .attendance_item {
 
 /* ---- VERDE (Status: Respondido/Finalizado) ---- */
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(0, 141, 43)'],
-html.dark:not(.ati-theme-legacy) .attendance_item.newMessage {
+html.dark:not(.ati-theme-legacy) .attendance_item.newMessage,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(0, 141, 43)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item].newMessage,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(0, 141, 43)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item].newMessage {
   background: linear-gradient(135deg, rgba(0, 141, 43, 0.15) 0%, rgba(0, 100, 30, 0.05) 100%) !important;
   border: 1px solid rgba(0, 141, 43, 0.3) !important;
 }
 
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(0, 141, 43)']:hover,
-html.dark:not(.ati-theme-legacy) .attendance_item.newMessage:hover {
+html.dark:not(.ati-theme-legacy) .attendance_item.newMessage:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(0, 141, 43)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item].newMessage:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(0, 141, 43)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item].newMessage:hover {
   background: linear-gradient(135deg, rgba(0, 141, 43, 0.25) 0%, rgba(0, 100, 30, 0.1) 100%) !important;
   border: 1px solid rgba(0, 141, 43, 0.5) !important;
   box-shadow: 0 4px 16px rgba(0, 141, 43, 0.2) !important;
@@ -130,7 +157,11 @@ html.dark:not(.ati-theme-legacy) .attendance_item.newMessage:hover {
 }
 
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(0, 141, 43)']::before,
-html.dark:not(.ati-theme-legacy) .attendance_item.newMessage::before {
+html.dark:not(.ati-theme-legacy) .attendance_item.newMessage::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(0, 141, 43)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item].newMessage::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(0, 141, 43)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item].newMessage::before {
   content: '';
   position: absolute;
   left: 0;
@@ -151,19 +182,25 @@ html.dark:not(.ati-theme-legacy) .attendance_item.newMessage {
 }
 
 /* ---- AZUL (Status: Em Atendimento) ---- */
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)'] {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(3, 54, 156)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(3, 54, 156)'] {
   background: linear-gradient(135deg, rgba(3, 54, 156, 0.15) 0%, rgba(0, 40, 120, 0.05) 100%) !important;
   border: 1px solid rgba(3, 54, 156, 0.3) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)']:hover {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(3, 54, 156)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(3, 54, 156)']:hover {
   background: linear-gradient(135deg, rgba(3, 54, 156, 0.25) 0%, rgba(0, 40, 120, 0.1) 100%) !important;
   border: 1px solid rgba(3, 54, 156, 0.5) !important;
   box-shadow: 0 4px 16px rgba(3, 54, 156, 0.2) !important;
   transform: translateX(4px) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)']::before {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(3, 54, 156)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(3, 54, 156)']::before {
   content: '';
   position: absolute;
   left: 0;
@@ -178,7 +215,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(3, 54, 156)']::bef
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(217, 119, 6)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(202, 138, 4)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(180, 83, 9)'],
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'] {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(217, 119, 6)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(202, 138, 4)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(180, 83, 9)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(255, 167, 0)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(217, 119, 6)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(202, 138, 4)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(180, 83, 9)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(255, 167, 0)'] {
   background: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(180, 83, 9, 0.05) 100%) !important;
   border: 1px solid rgba(217, 119, 6, 0.3) !important;
 }
@@ -186,7 +231,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'] {
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(217, 119, 6)']:hover,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(202, 138, 4)']:hover,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(180, 83, 9)']:hover,
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']:hover {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(217, 119, 6)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(202, 138, 4)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(180, 83, 9)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(255, 167, 0)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(217, 119, 6)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(202, 138, 4)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(180, 83, 9)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(255, 167, 0)']:hover {
   background: linear-gradient(135deg, rgba(217, 119, 6, 0.25) 0%, rgba(180, 83, 9, 0.1) 100%) !important;
   border: 1px solid rgba(217, 119, 6, 0.5) !important;
   box-shadow: 0 4px 16px rgba(217, 119, 6, 0.2) !important;
@@ -196,7 +249,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']:hov
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(217, 119, 6)']::before,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(202, 138, 4)']::before,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(180, 83, 9)']::before,
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']::before {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(217, 119, 6)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(202, 138, 4)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(180, 83, 9)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(255, 167, 0)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(217, 119, 6)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(202, 138, 4)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(180, 83, 9)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(255, 167, 0)']::before {
   content: '';
   position: absolute;
   left: 0;
@@ -210,7 +271,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)']::be
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(217, 119, 6)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(202, 138, 4)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(180, 83, 9)'],
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'] {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(217, 119, 6)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(202, 138, 4)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(180, 83, 9)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(255, 167, 0)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(217, 119, 6)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(202, 138, 4)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(180, 83, 9)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(255, 167, 0)'] {
   animation: pulseWarning 2.5s ease-in-out infinite !important;
 }
 
@@ -223,7 +292,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(255, 167, 0)'] {
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(220, 38, 38)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(239, 68, 68)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(185, 28, 28)'],
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'] {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(220, 38, 38)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(239, 68, 68)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(185, 28, 28)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(138, 10, 10)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(220, 38, 38)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(239, 68, 68)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(185, 28, 28)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(138, 10, 10)'] {
   background: linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(185, 28, 28, 0.05) 100%) !important;
   border: 1px solid rgba(220, 38, 38, 0.3) !important;
 }
@@ -231,7 +308,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'] {
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(220, 38, 38)']:hover,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(239, 68, 68)']:hover,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(185, 28, 28)']:hover,
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']:hover {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(220, 38, 38)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(239, 68, 68)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(185, 28, 28)']:hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(138, 10, 10)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(220, 38, 38)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(239, 68, 68)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(185, 28, 28)']:hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(138, 10, 10)']:hover {
   background: linear-gradient(135deg, rgba(220, 38, 38, 0.25) 0%, rgba(185, 28, 28, 0.1) 100%) !important;
   border: 1px solid rgba(220, 38, 38, 0.5) !important;
   box-shadow: 0 4px 16px rgba(220, 38, 38, 0.2) !important;
@@ -241,7 +326,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']:hov
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(220, 38, 38)']::before,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(239, 68, 68)']::before,
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(185, 28, 28)']::before,
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']::before {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(220, 38, 38)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(239, 68, 68)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(185, 28, 28)']::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(138, 10, 10)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(220, 38, 38)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(239, 68, 68)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(185, 28, 28)']::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(138, 10, 10)']::before {
   content: '';
   position: absolute;
   left: 0;
@@ -255,7 +348,15 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)']::be
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(220, 38, 38)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(239, 68, 68)'],
 html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(185, 28, 28)'],
-html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'] {
+html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(220, 38, 38)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(239, 68, 68)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(185, 28, 28)'],
+html.dark:not(.ati-theme-legacy) [data-attendance-item][style*='rgb(138, 10, 10)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(220, 38, 38)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(239, 68, 68)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(185, 28, 28)'],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item][style*='rgb(138, 10, 10)'] {
   animation: pulseRed 1.5s ease-in-out infinite !important;
 }
 
@@ -265,12 +366,16 @@ html.dark:not(.ati-theme-legacy) .attendance_item[style*='rgb(138, 10, 10)'] {
 }
 
 /* ---- CINZA (Status: Padrão/Neutro) ---- */
-html.dark:not(.ati-theme-legacy) .attendance_item:not([style*='rgb']) {
+html.dark:not(.ati-theme-legacy) .attendance_item:not([style*='rgb']),
+html.dark:not(.ati-theme-legacy) [data-attendance-item]:not([style*='rgb']),
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item]:not([style*='rgb']) {
   background: linear-gradient(135deg, rgba(60, 60, 70, 0.4) 0%, rgba(50, 50, 60, 0.2) 100%) !important;
   border: 1px solid var(--borderColor) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item:not([style*='rgb']):hover {
+html.dark:not(.ati-theme-legacy) .attendance_item:not([style*='rgb']):hover,
+html.dark:not(.ati-theme-legacy) [data-attendance-item]:not([style*='rgb']):hover,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item]:not([style*='rgb']):hover {
   background: linear-gradient(135deg, rgba(0, 120, 215, 0.3) 0%, rgba(0, 100, 200, 0.15) 100%) !important;
   border-color: var(--borderColorHover) !important;
   transform: translateX(4px) !important;
@@ -278,14 +383,18 @@ html.dark:not(.ati-theme-legacy) .attendance_item:not([style*='rgb']):hover {
 }
 
 /* ---- ITEM ATIVO ---- */
-html.dark:not(.ati-theme-legacy) .attendance_item.active {
+html.dark:not(.ati-theme-legacy) .attendance_item.active,
+html.dark:not(.ati-theme-legacy) [data-attendance-item].active,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item].active {
   background: linear-gradient(135deg, rgba(0, 110, 255, 0.2) 0%, rgba(0, 85, 200, 0.1) 100%) !important;
   border: 1px solid var(--btn-glass-border-neon-hover) !important; /* Neon cyan border for active chat */
   box-shadow: 0 0 12px rgba(0, 229, 255, 0.25) !important;
   font-weight: 500 !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item.active::before {
+html.dark:not(.ati-theme-legacy) .attendance_item.active::before,
+html.dark:not(.ati-theme-legacy) [data-attendance-item].active::before,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item].active::before {
   content: '';
   position: absolute;
   left: 0;
@@ -298,22 +407,30 @@ html.dark:not(.ati-theme-legacy) .attendance_item.active::before {
 
 /* ---- Texto dos items ---- */
 
-html.dark:not(.ati-theme-legacy) .attendance_item .attendance_text {
+html.dark:not(.ati-theme-legacy) .attendance_item .attendance_text,
+html.dark:not(.ati-theme-legacy) [data-attendance-item] .attendance_text,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item] .attendance_text {
   color: var(--textPrimary) !important;
   transition: all 0.2s ease !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item:hover .attendance_text {
+html.dark:not(.ati-theme-legacy) .attendance_item:hover .attendance_text,
+html.dark:not(.ati-theme-legacy) [data-attendance-item]:hover .attendance_text,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item]:hover .attendance_text {
   color: var(--textPrimary) !important;
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item .text-chat-gray {
+html.dark:not(.ati-theme-legacy) .attendance_item .text-chat-gray,
+html.dark:not(.ati-theme-legacy) [data-attendance-item] .text-chat-gray,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item] .text-chat-gray {
   color: var(--textSecondary) !important;
 }
 
 /* ---- Indicador de não lido ---- */
 
-html.dark:not(.ati-theme-legacy) .attendance_item .unread {
+html.dark:not(.ati-theme-legacy) .attendance_item .unread,
+html.dark:not(.ati-theme-legacy) [data-attendance-item] .unread,
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item] .unread {
   background: linear-gradient(135deg, rgb(220, 38, 38) 0%, rgb(185, 28, 28) 100%) !important;
   color: var(--text-on-accent) !important;
   min-width: 20px !important;
@@ -338,7 +455,8 @@ html.dark:not(.ati-theme-legacy) .attendance_item .unread {
 /* ---- Divisórias e bordas ---- */
 
 html.dark:not(.ati-theme-legacy) header.dark\:bg-neutral-700,
-html.dark:not(.ati-theme-legacy) .chat_sidebar {
+html.dark:not(.ati-theme-legacy) .chat_sidebar,
+html.dark:not(.ati-theme-legacy) [data-sidebar] {
   border-right: 1px solid var(--borderColor) !important;
 }
 
@@ -352,7 +470,9 @@ html.dark:not(.ati-theme-legacy) .chat_content .dark\:bg-neutral-500 {
 
 /* ---- Background da área de chat ---- */
 
-html.dark:not(.ati-theme-legacy) section[overlap='false'] {
+html.dark:not(.ati-theme-legacy) section[overlap='false'],
+html.dark:not(.ati-theme-legacy) [data-chat-area],
+html.dark:not(.ati-theme-legacy) .chat_content {
   background: linear-gradient(135deg, rgb(20, 20, 28) 0%, rgb(15, 15, 25) 100%) !important;
   background-image: linear-gradient(135deg, rgb(20, 20, 28) 0%, rgb(15, 15, 25) 100%), url('https://app.chatmix.com.br/v2/assets/chat-dark-e6db542a.svg') !important;
   background-size: cover, contain !important;
@@ -372,7 +492,9 @@ html.dark:not(.ati-theme-legacy) #attendanceMessages,
 html.dark:not(.ati-theme-legacy) .h-full,
 html.dark:not(.ati-theme-legacy) textarea,
 html.dark:not(.ati-theme-legacy) ul.overflow-scroll,
-html.dark:not(.ati-theme-legacy) .vue-recycle-scroller {
+html.dark:not(.ati-theme-legacy) .vue-recycle-scroller,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section,
+html.dark:not(.ati-theme-legacy) [data-chat-area] {
   scrollbar-width: thin !important;
   scrollbar-color: rgba(59, 130, 246, 0.4) transparent !important;
 }
@@ -384,7 +506,9 @@ html.dark:not(.ati-theme-legacy) .chat_content::-webkit-scrollbar,
 html.dark:not(.ati-theme-legacy) .h-full::-webkit-scrollbar,
 html.dark:not(.ati-theme-legacy) textarea::-webkit-scrollbar,
 html.dark:not(.ati-theme-legacy) ul.overflow-scroll::-webkit-scrollbar,
-html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar {
+html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section::-webkit-scrollbar,
+html.dark:not(.ati-theme-legacy) [data-chat-area]::-webkit-scrollbar {
   width: 8px !important;
   height: 8px !important;
 }
@@ -395,7 +519,9 @@ html.dark:not(.ati-theme-legacy) .chat_content::-webkit-scrollbar-track,
 html.dark:not(.ati-theme-legacy) .h-full::-webkit-scrollbar-track,
 html.dark:not(.ati-theme-legacy) textarea::-webkit-scrollbar-track,
 html.dark:not(.ati-theme-legacy) ul.overflow-scroll::-webkit-scrollbar-track,
-html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-track {
+html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-track,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section::-webkit-scrollbar-track,
+html.dark:not(.ati-theme-legacy) [data-chat-area]::-webkit-scrollbar-track {
   background: transparent !important;
 }
 
@@ -405,7 +531,9 @@ html.dark:not(.ati-theme-legacy) .chat_content::-webkit-scrollbar-thumb,
 html.dark:not(.ati-theme-legacy) .h-full::-webkit-scrollbar-thumb,
 html.dark:not(.ati-theme-legacy) textarea::-webkit-scrollbar-thumb,
 html.dark:not(.ati-theme-legacy) ul.overflow-scroll::-webkit-scrollbar-thumb,
-html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-thumb {
+html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-thumb,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section::-webkit-scrollbar-thumb,
+html.dark:not(.ati-theme-legacy) [data-chat-area]::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, rgba(59, 130, 246, 0.4) 0%, rgba(59, 130, 246, 0.2) 100%) !important;
   border-radius: 10px !important;
   border: 2px solid transparent !important;
@@ -417,7 +545,9 @@ html.dark:not(.ati-theme-legacy) .chat_content::-webkit-scrollbar-thumb:hover,
 html.dark:not(.ati-theme-legacy) .h-full::-webkit-scrollbar-thumb:hover,
 html.dark:not(.ati-theme-legacy) textarea::-webkit-scrollbar-thumb:hover,
 html.dark:not(.ati-theme-legacy) ul.overflow-scroll::-webkit-scrollbar-thumb:hover,
-html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-thumb:hover {
+html.dark:not(.ati-theme-legacy) .vue-recycle-scroller::-webkit-scrollbar-thumb:hover,
+html.dark:not(.ati-theme-legacy) [data-sidebar] section::-webkit-scrollbar-thumb:hover,
+html.dark:not(.ati-theme-legacy) [data-chat-area]::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.4) 100%) !important;
 }
 
@@ -429,13 +559,15 @@ body {
 
 /* ---- Painel lateral direito ---- */
 
-html.dark:not(.ati-theme-legacy) .chat_content {
+html.dark:not(.ati-theme-legacy) .chat_content,
+html.dark:not(.ati-theme-legacy) [data-chat-area] {
   background: linear-gradient(135deg, rgb(20, 20, 25) 0%, rgb(15, 15, 20) 100%) !important;
   position: relative;
   z-index: 0;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_content::before {
+html.dark:not(.ati-theme-legacy) .chat_content::before,
+html.dark:not(.ati-theme-legacy) [data-chat-area]::before {
   content: '';
   position: absolute;
   top: 0;
@@ -446,18 +578,21 @@ html.dark:not(.ati-theme-legacy) .chat_content::before {
   z-index: -1;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_sidebar {
+html.dark:not(.ati-theme-legacy) .chat_sidebar,
+html.dark:not(.ati-theme-legacy) [data-sidebar] {
   display: flex;
   flex-direction: column;
   height: 100vh;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_sidebar > section {
+html.dark:not(.ati-theme-legacy) .chat_sidebar > section,
+html.dark:not(.ati-theme-legacy) [data-sidebar] > section {
   flex-grow: 1;
   min-height: 0;
 }
 
-html.dark:not(.ati-theme-legacy) .chat_content .dark\:bg-neutral-500 .border-l-2 {
+html.dark:not(.ati-theme-legacy) .chat_content .dark\:bg-neutral-500 .border-l-2,
+html.dark:not(.ati-theme-legacy) [data-chat-area] .dark\:bg-neutral-500 .border-l-2 {
   border-left-color: transparent !important;
 }
 
@@ -498,7 +633,7 @@ html.dark:not(.ati-theme-legacy) input[type='email'],
 html.dark:not(.ati-theme-legacy) input[type='password'],
 html.dark:not(.ati-theme-legacy) input[type='search'],
 html.dark:not(.ati-theme-legacy) textarea {
-  background-color: rgba(40, 40, 50, 0.6) !important;
+  background-color: var(--bgInput) !important;
   border: 1px solid var(--borderColor) !important;
   color: var(--textPrimary) !important;
   border-radius: 6px !important;
@@ -510,7 +645,7 @@ html.dark:not(.ati-theme-legacy) input[type='email']:focus,
 html.dark:not(.ati-theme-legacy) input[type='password']:focus,
 html.dark:not(.ati-theme-legacy) input[type='search']:focus,
 html.dark:not(.ati-theme-legacy) textarea:focus {
-  background-color: rgba(40, 40, 50, 0.8) !important;
+  background-color: var(--bgInputFocus) !important;
   border-color: var(--accentBlue) !important;
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
@@ -558,21 +693,26 @@ html.dark .text_dark {
   to { opacity: 1; transform: translateY(0); }
 }
 
-html.dark:not(.ati-theme-legacy) .attendance_item {
+html.dark:not(.ati-theme-legacy) .attendance_item,
+html.dark:not(.ati-theme-legacy) [data-attendance-item],
+html.dark:not(.ati-theme-legacy) [data-v-attendance-item] {
   animation: fadeIn 0.3s ease-out !important;
 }
 
 /* ---- Responsividade ---- */
 
 @media (max-width: 768px) {
-  html.dark:not(.ati-theme-legacy) .chat_sidebar {
+  html.dark:not(.ati-theme-legacy) .chat_sidebar,
+  html.dark:not(.ati-theme-legacy) [data-sidebar] {
     position: absolute;
     width: 70%;
     height: 100vh;
     z-index: 100;
   }
 
-  html.dark:not(.ati-theme-legacy) .attendance_item {
+  html.dark:not(.ati-theme-legacy) .attendance_item,
+  html.dark:not(.ati-theme-legacy) [data-attendance-item],
+  html.dark:not(.ati-theme-legacy) [data-v-attendance-item] {
     margin: 4px 6px !important;
   }
 }
@@ -597,4 +737,213 @@ p, span, div, h1, h2, h3, h4, h5, h6 {
     scrollbar-color: rgba(59, 130, 246, 0.4) transparent !important;
     scrollbar-width: thin !important;
   }
+}
+
+/* =================================================================== */
+/* == MELHORIAS ESPECÍFICAS PARA v2 (CHATMIX 2.x)                  == */
+/* =================================================================== */
+
+/* Header do v2 */
+html.dark:not(.ati-theme-legacy) header[class*='sticky'],
+html.dark:not(.ati-theme-legacy) header[class*='fixed'] {
+  background: linear-gradient(135deg, rgb(35, 35, 40) 0%, var(--bgCard) 100%) !important;
+  border-bottom: 1px solid var(--borderColor) !important;
+}
+
+/* Sidebar do v2 com data-attributes */
+html.dark:not(.ati-theme-legacy) [data-v-6cea75da],
+html.dark:not(.ati-theme-legacy) [data-v-] {
+  background-color: transparent !important;
+}
+
+/* Área de mensagens do v2 */
+html.dark:not(.ati-theme-legacy) #app > div > div:last-child,
+html.dark:not(.ati-theme-legacy) [data-chat-container] {
+  background: linear-gradient(135deg, rgb(20, 20, 25) 0%, rgb(15, 15, 20) 100%) !important;
+}
+
+/* Mensagens enviadas (bolha do atendente) - v2 */
+html.dark:not(.ati-theme-legacy) .message_sent,
+html.dark:not(.ati-theme-legacy) [data-message-sent] {
+  background: linear-gradient(135deg, rgba(0, 110, 255, 0.25) 0%, rgba(0, 85, 200, 0.15) 100%) !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid rgba(0, 229, 255, 0.1) !important;
+}
+
+/* Toolbar de ações do chat - v2 */
+html.dark:not(.ati-theme-legacy) .chat_toolbar,
+html.dark:not(.ati-theme-legacy) [data-chat-toolbar] {
+  background: rgba(22, 22, 28, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 1px solid var(--borderColor) !important;
+}
+
+/* Textarea de envio - v2 */
+html.dark:not(.ati-theme-legacy) textarea.chat_textarea,
+html.dark:not(.ati-theme-legacy) [data-chat-textarea] {
+  background-color: var(--bgInput) !important;
+  border: 1px solid var(--borderColor) !important;
+  color: var(--textPrimary) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+html.dark:not(.ati-theme-legacy) textarea.chat_textarea:focus,
+html.dark:not(.ati-theme-legacy) [data-chat-textarea]:focus {
+  border-color: var(--accentBlue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Avatar/perfil do cliente no header - v2 */
+html.dark:not(.ati-theme-legacy) .client_avatar,
+html.dark:not(.ati-theme-legacy) [data-client-avatar] {
+  border: 2px solid var(--accentBlue) !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.3) !important;
+}
+
+/* Status badge do cliente - v2 */
+html.dark:not(.ati-theme-legacy) .status_badge,
+html.dark:not(.ati-theme-legacy) [data-status-badge] {
+  background: var(--bgInput) !important;
+  border: 1px solid var(--borderColor) !important;
+  color: var(--textSecondary) !important;
+}
+
+/* Dropdown menus - v2 */
+html.dark:not(.ati-theme-legacy) [role='menu'],
+html.dark:not(.ati-theme-legacy) .p-menu {
+  background: var(--bgCard) !important;
+  border: 1px solid var(--borderColor) !important;
+  box-shadow: var(--shadow-glass-glow) !important;
+}
+
+html.dark:not(.ati-theme-legacy) [role='menuitem'],
+html.dark:not(.ati-theme-legacy) .p-menuitem {
+  color: var(--textPrimary) !important;
+}
+
+html.dark:not(.ati-theme-legacy) [role='menuitem']:hover,
+html.dark:not(.ati-theme-legacy) .p-menuitem:hover,
+html.dark:not(.ati-theme-legacy) .p-menuitem.p-highlight {
+  background: var(--bg-overlay-hover) !important;
+  color: var(--accentBlue) !important;
+}
+
+/* Tooltips - v2 */
+html.dark:not(.ati-theme-legacy) .p-tooltip {
+  background: var(--bgCard) !important;
+  border: 1px solid var(--borderColor) !important;
+}
+
+/* Modals/Dialogs - v2 */
+html.dark:not(.ati-theme-legacy) .p-dialog,
+html.dark:not(.ati-theme-legacy) [role='dialog'],
+html.dark:not(.ati-theme-legacy) .modal-overlay {
+  background: var(--bgCard) !important;
+  border: 1px solid var(--borderColor) !important;
+  box-shadow: var(--shadow-glass-glow) !important;
+}
+
+/* Notificações do sistema (vue-notification) - v2 */
+html.dark:not(.ati-theme-legacy) .vue-notification {
+  background: var(--bgCard) !important;
+  border: 1px solid var(--borderColor) !important;
+  box-shadow: var(--shadow-glass-glow) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .vue-notification.success {
+  border-left: 4px solid var(--color-success) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .vue-notification.error {
+  border-left: 4px solid var(--color-danger) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .vue-notification.warn {
+  border-left: 4px solid var(--color-warning) !important;
+}
+
+/* PrimeVue components - v2 */
+html.dark:not(.ati-theme-legacy) .p-inputtext,
+html.dark:not(.ati-theme-legacy) .p-textarea,
+html.dark:not(.ati-theme-legacy) .p-dropdown,
+html.dark:not(.ati-theme-legacy) .p-multiselect,
+html.dark:not(.ati-theme-legacy) .p-autocomplete {
+  background: var(--bgInput) !important;
+  border-color: var(--borderColor) !important;
+  color: var(--textPrimary) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .p-inputtext:enabled:focus,
+html.dark:not(.ati-theme-legacy) .p-textarea:enabled:focus,
+html.dark:not(.ati-theme-legacy) .p-dropdown:not(.p-disabled).p-focus,
+html.dark:not(.ati-theme-legacy) .p-multiselect:not(.p-disabled).p-focus,
+html.dark:not(.ati-theme-legacy) .p-autocomplete:not(.p-disabled).p-focus {
+  border-color: var(--accentBlue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Button variants - v2 */
+html.dark:not(.ati-theme-legacy) .p-button.p-button-primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+}
+
+html.dark:not(.ati-theme-legacy) .p-button.p-button-primary:hover {
+  background: var(--gradient-hover) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .p-button.p-button-secondary {
+  background: var(--btn-glass-bg) !important;
+  border: 1px solid var(--btn-glass-border-neon) !important;
+  color: var(--btn-glass-text) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .p-button.p-button-secondary:hover {
+  background: var(--btn-glass-bg-hover) !important;
+  border-color: var(--btn-glass-border-neon-hover) !important;
+  color: var(--btn-glass-text-hover) !important;
+}
+
+/* Card - v2 */
+html.dark:not(.ati-theme-legacy) .p-card {
+  background: var(--bgCard) !important;
+  border: 1px solid var(--borderColor) !important;
+}
+
+/* Divider - v2 */
+html.dark:not(.ati-theme-legacy) .p-divider {
+  border-color: var(--borderColor) !important;
+}
+
+/* Tag/Chip - v2 */
+html.dark:not(.ati-theme-legacy) .p-tag {
+  background: var(--bg-overlay-hover) !important;
+  border: 1px solid var(--borderColor) !important;
+  color: var(--textSecondary) !important;
+}
+
+/* Progress/Spinner - v2 */
+html.dark:not(.ati-theme-legacy) .p-progressbar {
+  background: var(--bgInput) !important;
+}
+
+html.dark:not(.ati-theme-legacy) .p-progressbar .p-progressbar-value {
+  background: var(--gradient-primary) !important;
+}
+
+/* Skeleton loader - v2 */
+html.dark:not(.ati-theme-legacy) .p-skeleton {
+  background: linear-gradient(90deg, var(--bgInput) 25%, var(--bgCard) 50%, var(--bgInput) 75%) !important;
+}
+
+/* Focus visible para acessibilidade - v2 */
+html.dark:not(.ati-theme-legacy) *:focus-visible {
+  outline: 2px solid var(--accentBlue) !important;
+  outline-offset: 2px !important;
+}
+
+/* Seleção de texto - v2 */
+html.dark:not(.ati-theme-legacy) ::selection {
+  background: rgba(0, 229, 255, 0.3) !important;
+  color: var(--textPrimary) !important;
 }

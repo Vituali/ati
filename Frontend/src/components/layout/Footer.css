@@ -4,7 +4,6 @@
   align-items: center;
   padding: 16px;
   background-color: var(--bg-dark);
-  color: var(--text-grey);
   font-size: 11px;
   border-top: 1px solid var(--border-subtle);
   width: 100%;
@@ -12,6 +11,18 @@
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 1px;
+  /* Container com sombra para destacar o logo */
+  position: relative;
+}
+
+/* Sombra branca super leve no logo para contraste contra fundo escuro */
+.footer img {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.footer img:hover {
+  filter: drop-shadow(0 0 4px rgba(224, 90, 102, 0.6)) brightness(1.1);
 }
 
 .footer p {

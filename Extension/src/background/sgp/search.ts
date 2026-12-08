@@ -9,6 +9,19 @@ import { getCpfCache, setCpfCache } from './cpfCache'
 
 const getTs = () => `[${new Date().toLocaleTimeString('pt-BR')}]`
 
+// Cada SGP expõe o autocomplete em um caminho diferente:
+// .35 (Antigo) → /public/autocomplete/ClienteAutocomplete
+// .53 (Novo) e produção → /admin/autocomplete/ClienteAutocomplete
+const AUTOCOMPLETE_PATH_OLD = '/public/autocomplete/ClienteAutocomplete'
+const AUTOCOMPLETE_PATH_NEW = '/admin/autocomplete/ClienteAutocomplete'
+
+function getAutocompleteBases(baseUrl: string): string[] {
+  const isOld = baseUrl.includes('201.158.20.35')
+  const primary = isOld ? AUTOCOMPLETE_PATH_OLD : AUTOCOMPLETE_PATH_NEW
+  const secondary = isOld ? AUTOCOMPLETE_PATH_NEW : AUTOCOMPLETE_PATH_OLD
+  return [`${baseUrl}${primary}`, `${baseUrl}${secondary}`]
+}
+
 export async function executeSearch(url: string, isRetry = false): Promise<SgpClient[] | null> {
   const tStart = performance.now()
   try {
@@ -25,9 +38,17 @@ export async function executeSearch(url: string, isRetry = false): Promise<SgpCl
       const data: SgpClient[] = JSON.parse(text)
       const tEnd = performance.now()
       console.log(`Extensão ATI: Busca retornou ${data?.length ?? 0} resultado(s) — ${url} (levou ${(tEnd - tStart).toFixed(1)}ms)`)
-      return data?.length > 0 ? data : null
+      // Array vazio (e não null) = a rota existe neste SGP, apenas não houve resultado.
+      return Array.isArray(data) ? data : []
     } catch (parseError) {
-      // 2. Não é um JSON válido. Pode ser uma página HTML de login / sessão expirada.
+      // 2. Rota inexistente neste SGP (ex: caminho de autocomplete do outro servidor).
+      // Não é sessão expirada — não vale a pena tentar login nem abrir telas de login.
+      if (response.status === 404) {
+        console.warn(`Extensão ATI: Endpoint de busca não existe neste SGP (404) — ${url}`)
+        return null
+      }
+
+      // 3. Não é um JSON válido. Pode ser uma página HTML de login / sessão expirada.
       const redirectedToLogin = response.url.includes('/accounts/login')
       const isHtml = text.toLowerCase().includes('<html') || text.toLowerCase().includes('<!doctype html>')
 
@@ -67,7 +88,17 @@ export async function findClientInSgp(baseUrl: string, clientData: ClientData, u
 
 async function _findClientInSgpInternal(baseUrl: string, clientData: ClientData, uid?: string): Promise<SgpClient[] | null> {
   const { clientSgpId, clientSgpOrigin, cpfCnpj, fullName, phoneNumber } = clientData
-  const base = `${baseUrl}/public/autocomplete/ClienteAutocomplete`
+  const bases = getAutocompleteBases(baseUrl)
+
+  const search = async (query: string): Promise<SgpClient[] | null> => {
+    for (const base of bases) {
+      const result = await executeSearch(`${base}?${query}`)
+      // null = rota indisponível neste host → tenta o caminho do outro servidor.
+      // [] = rota válida sem resultados → não insiste no caminho alternativo.
+      if (result !== null) return result.length > 0 ? result : null
+    }
+    return null
+  }
 
   if (clientSgpId && clientSgpOrigin === baseUrl) {
     console.log(`Extensão ATI: Cliente já identificado pelo SGP ID ${clientSgpId}`)
@@ -82,7 +113,7 @@ async function _findClientInSgpInternal(baseUrl: string, clientData: ClientData,
     }
 
     console.log('Extensão ATI: Buscando por CPF/CNPJ...')
-    const result = await executeSearch(`${base}?tconsulta=cpfcnpj&term=${cpfCnpj}`)
+    const result = await search(`tconsulta=cpfcnpj&term=${cpfCnpj}`)
     if (result && result.length > 0) {
       // Salva no cache somente quando há resultado único e inequívoco
       if (result.length === 1) {
@@ -95,7 +126,7 @@ async function _findClientInSgpInternal(baseUrl: string, clientData: ClientData,
   // 2. Busca por Nome (Segunda mais específica)
   if (fullName && fullName !== 'Cliente') {
     console.log('Extensão ATI: Buscando por Nome...')
-    const result = await executeSearch(`${base}?tconsulta=nome&term=${encodeURIComponent(fullName)}`)
+    const result = await search(`tconsulta=nome&term=${encodeURIComponent(fullName)}`)
     if (result && result.length > 0) {
       return result
     }
@@ -105,7 +136,7 @@ async function _findClientInSgpInternal(baseUrl: string, clientData: ClientData,
   if (phoneNumber) {
     console.log('Extensão ATI: Buscando por Telefone...')
     const cleanPhone = phoneNumber.replace(/\D/g, '').replace(/^55/, '').substring(0, 11)
-    const result = await executeSearch(`${base}?tconsulta=telefone&term=${cleanPhone}`)
+    const result = await search(`tconsulta=telefone&term=${cleanPhone}`)
     if (result && result.length > 0) {
       return result
     }

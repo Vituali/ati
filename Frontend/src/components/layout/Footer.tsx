@@ -1,3 +1,4 @@
+import './Footer.css'
 import moonflareLogo from '../../assets/moonflare-2-logo-nome.svg'
 
 const Footer = () => {
@@ -7,7 +8,7 @@ const Footer = () => {
         src={moonflareLogo}
         alt="Moonflare"
         width={200}
-        height={auto}
+        height="auto"
       />
     </footer>
   )
