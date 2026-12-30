@@ -13,7 +13,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white&style=for-the-badge)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5/6-646CFF?logo=vite&logoColor=white&style=for-the-badge)](https://vitejs.dev/)
 [![Firebase](https://img.shields.io/badge/Firebase-12-FFCA28?logo=firebase&logoColor=white&style=for-the-badge)](https://firebase.google.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 [🔧 Painel Administrativo Web](https://vituali.github.io/ATI) · [📦 Chrome Web Store](https://chromewebstore.google.com/detail/ati-auxiliar-de-atendimen/mlgmmjacfbnkolflbankfiackpcnmckl)
 
@@ -27,7 +26,7 @@ O **ATI V2 (Auxiliar de Atendimentos)** é um ecossistema completo desenvolvido 
 
 O ecossistema é composto por dois pilares principais que cooperam em tempo real:
 1. **Extensão para Google Chrome (Manifest V3):** Injetada diretamente na interface de atendimento do ChatMix, oferecendo automações de preenchimento, criação rápida de Ordens de Serviço (O.S.), respostas rápidas categorizadas e atalhos inteligentes.
-2. **Painel Administrativo Web (Site):** Um SPA React moderno que centraliza canais de chat departamentais em tempo real, painel de controle de atendentes, criador de modelos de O.S., utilitários de conversão de PDFs de aditivos contratuais, bloco de notas persistente com checklists e base de credenciais interna.
+2. **Painel Administrativo Web (Site):** Um SPA React moderno que centraliza canais de chat departamentais em tempo real, painel de controle de atendentes, criador de modelos de O.S., utilitários de conversão de PDFs de aditivos contratuais, bloco de notas persistente com checklists e ferramentas internas da equipe.
 
 ---
 
@@ -52,12 +51,6 @@ ati/ (Root)
 │   │   └── hooks/         # Custom React hooks (Notificações, Usuários)
 │   └── package.json
 │
-├── teste iframe/          # Testes isolados para contorno de SameSite do SGP
-│   ├── background.js      # Interceptador declarativo de cookies do iframe
-│   └── teste.html
-│
-├── .gemini/               # Diretório de agentes e Skills Inteligentes
-│   └── skills/            # Instruções e diretrizes especializadas por escopo
 │
 ├── package.json           # Orquestrador de scripts globais do monorepo
 ├── .cursorrules           # Diretrizes globais consolidadas para AIs (Cursor)
